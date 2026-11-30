@@ -1,0 +1,56 @@
+newman
+
+Avaliação MongoDB DSM
+
+□ TODO 3 - filtros seguros
+└ Igualdade ativo
+  GET http://127.0.0.1:3000/api/products?ativo=true [200 OK, 4.85kB, 111ms]
+  √  200 e somente ativos
+
+└ Intervalo de pre?o
+  GET http://127.0.0.1:3000/api/products?precoMin=100&precoMax=500 [200 OK, 3.18kB, 16ms]
+  √  200 e pre?os no intervalo
+
+└ Estoque m?ximo
+  GET http://127.0.0.1:3000/api/products?estoqueMax=10 [200 OK, 4.07kB, 23ms]
+  √  200 e estoque <= 10
+
+└ Regex sem distinguir mai?sculas
+  GET http://127.0.0.1:3000/api/products?termo=notebook [200 OK, 1.51kB, 49ms]
+  √  200 e Notebook encontrado
+
+└ Regex escapada
+  GET http://127.0.0.1:3000/api/products?termo=. [200 OK, 941B, 10ms]
+  √  Ponto literal n?o casa tudo
+
+└ L?gico OU
+  GET http://127.0.0.1:3000/api/products?ativo=false&precoMax=50&modo=ou [200 OK, 2.36kB, 21ms]
+  √  OU inclui inativos e produto barato
+
+└ Exist?ncia da descri??o
+  GET http://127.0.0.1:3000/api/products?somenteComDescricao=true [200 OK, 5.99kB, 20ms]
+  √  Todos t?m descri??o
+
+└ Filtro n?o permitido
+  GET http://127.0.0.1:3000/api/products?preco[$gt]=1 [400 Bad Request, 983B, 137ms]
+  √  HTTP 400
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 8 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 8 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 8 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1157ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 16.34kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 48ms [min: 10ms, max: 137ms, s.d.: 45ms] │
+└─────────────────────────────────────────────────────────────────┘

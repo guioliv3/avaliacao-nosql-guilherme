@@ -5,9 +5,18 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://127.0.0.1:3000" },
-    { "key": "categoryId", "value": "" },
-    { "key": "productId", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
   ],
   "item": [
     {
@@ -16,35 +25,251 @@
         {
           "name": "Preço negativo é rejeitado",
           "request": {
-            "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/api/products",
-            "body": { "mode": "raw", "raw": "{\"nome\":\"Produto inválido\",\"preco\":-1,\"estoque\":1,\"categoriaId\":\"{{categoryId}}\"}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Produto inválido\",\"preco\":-1,\"estoque\":1,\"categoriaId\":\"{{categoryId}}\"}"
+            }
           },
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"] } }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Criar produto válido",
           "request": {
-            "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": "{{baseUrl}}/api/products",
-            "body": { "mode": "raw", "raw": "{\"nome\":\"Produto Postman\",\"descricao\":\"Teste da avaliação\",\"preco\":100,\"estoque\":5,\"categoriaId\":\"{{categoryId}}\",\"tags\":[\"postman\"]}" }
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Produto Postman\",\"descricao\":\"Teste da avaliação\",\"preco\":100,\"estoque\":5,\"categoriaId\":\"{{categoryId}}\",\"tags\":[\"postman\"]}"
+            }
           },
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));", "const item = pm.response.json();", "pm.test('Produto criado com referência à categoria', () => { pm.expect(item._id).to.be.a('string'); pm.expect(item.categoriaId).to.eql(pm.variables.get('categoryId')); });", "pm.collectionVariables.set('productId', item._id);"] } }]
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const item = pm.response.json();",
+                  "pm.test('Produto criado com referência à categoria', () => { pm.expect(item._id).to.be.a('string'); pm.expect(item.categoriaId).to.eql(pm.variables.get('categoryId')); });",
+                  "pm.collectionVariables.set('productId', item._id);"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Consultar produto por ID",
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" },
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200 e ID correto', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get('productId')); });"] } }]
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{productId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 200 e ID correto', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get('productId')); });"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "ID inválido é rejeitado",
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/invalido" },
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"] } }]
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/invalido"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Produto inexistente retorna 404",
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/507f1f77bcf86cd799439011" },
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"] } }]
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/507f1f77bcf86cd799439011"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TODO 3 - filtros seguros",
+      "item": [
+        {
+          "name": "Igualdade ativo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?ativo=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 e somente ativos', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.ativo).to.eql(true)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Intervalo de pre?o",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?precoMin=100&precoMax=500"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 e pre?os no intervalo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => { pm.expect(x.preco).to.be.at.least(100); pm.expect(x.preco).to.be.at.most(500); }); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Estoque m?ximo",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?estoqueMax=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 e estoque <= 10', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.estoque).to.be.at.most(10)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Regex sem distinguir mai?sculas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?termo=notebook"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('200 e Notebook encontrado', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.nome.toLowerCase()).to.include('notebook')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Regex escapada",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?termo=."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Ponto literal n?o casa tudo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array').that.is.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "L?gico OU",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?ativo=false&precoMax=50&modo=ou"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('OU inclui inativos e produto barato', () => { pm.response.to.have.status(200); const items=pm.response.json(); pm.expect(items.some(x => !x.ativo)).to.eql(true); pm.expect(items.some(x => x.preco <= 50)).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Exist?ncia da descri??o",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?somenteComDescricao=true"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Todos t?m descri??o', () => { pm.response.to.have.status(200); pm.response.json().forEach(x => pm.expect(x).to.have.property('descricao')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtro n?o permitido",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?preco[$gt]=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
         }
       ]
     }

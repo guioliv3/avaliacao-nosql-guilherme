@@ -2,6 +2,7 @@ import mongoose, { FilterQuery } from 'mongoose';
 import { Product } from '../models/product.model';
 import { Category } from '../models/category.model';
 import { HttpError } from '../utils/http-error';
+import { buildProductFilter as safeProductFilter } from '../utils/query-builders';
 
 export async function createProduct(data: Record<string, unknown>) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'Payload inválido.');
@@ -27,9 +28,8 @@ export async function getProductById(id: string) {
   return product;
 }
 
-// TODO 3 – ALUNO: construir filtro somente com parâmetros permitidos.
 export function buildProductFilter(query: Record<string, unknown>): FilterQuery<unknown> {
-  throw new Error('TODO 3: implementar filtros MongoDB permitidos.');
+  return safeProductFilter(query);
 }
 
 // TODO 4 – ALUNO: implementar update com $set e $inc (quando estoqueDelta for informado).
@@ -42,7 +42,7 @@ export async function deleteProduct(id: string) {
 
 // TODO 5 – ALUNO: implementar paginação, limit máximo 50 e ordenação estável.
 export async function listProducts(query: Record<string, unknown>) {
-  throw new Error('TODO 5: implementar filtro + skip + limit + metadados.');
+  return Product.find(buildProductFilter(query)).sort({ createdAt: -1, _id: -1 });
 }
 
 // TODO 6 – ALUNO: pipeline com $match, $group, $project e $sort.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Avaliação MongoDB DSM" tests="8" time="0.387">
+  <testsuite name="TODO 3 - filtros seguros / Igualdade ativo" id="672a1eb4-dff2-4043-a2fc-c7443e969dbc" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.111">
+    <testcase name="200 e somente ativos" time="0.111" classname="Todo3FiltrosSegurosIgualdadeAtivo"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Intervalo de pre?o" id="f95b95be-ab84-4a94-b22a-f8778ee22be6" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="200 e pre?os no intervalo" time="0.016" classname="Todo3FiltrosSegurosIntervaloDePreO"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Estoque m?ximo" id="301526ba-6abe-4705-bc88-f00dc698fbba" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.023">
+    <testcase name="200 e estoque &lt;= 10" time="0.023" classname="Todo3FiltrosSegurosEstoqueMXimo"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Regex sem distinguir mai?sculas" id="593eb20c-7844-491e-9758-f4a7bb9ae994" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.049">
+    <testcase name="200 e Notebook encontrado" time="0.049" classname="Todo3FiltrosSegurosRegexSemDistinguirMaiSculas"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Regex escapada" id="1f765738-8881-4e6e-8b7f-acb795e01bd5" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="Ponto literal n?o casa tudo" time="0.010" classname="Todo3FiltrosSegurosRegexEscapada"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / L?gico OU" id="7f48592e-7af2-47cf-9539-47c62b910dd7" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.021">
+    <testcase name="OU inclui inativos e produto barato" time="0.021" classname="Todo3FiltrosSegurosLGicoOu"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Exist?ncia da descri??o" id="350cf5dc-ba3f-4000-82c8-827ad703b807" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.020">
+    <testcase name="Todos t?m descri??o" time="0.020" classname="Todo3FiltrosSegurosExistNciaDaDescriO"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Filtro n?o permitido" id="ed7b3659-a8e5-4f78-8c54-869cf6a69616" timestamp="2026-11-30T23:30:31.071Z" tests="1" failures="0" errors="0" time="0.137">
+    <testcase name="HTTP 400" time="0.137" classname="Todo3FiltrosSegurosFiltroNOPermitido"/>
+  </testsuite>
+</testsuites>
