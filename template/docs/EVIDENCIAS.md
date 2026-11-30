@@ -1,48 +1,36 @@
-# Evidências da avaliação MongoDB
+# Evidências do estudante
 
-Aluno: Guilherme Henrique de Oliveira. Turma: 3º semestre. Data: 30/11/2026.
+Nome: Guilherme Henrique de Oliveira
+Turma: 3º DSM
+Data: 30/11/2026
 
-Ambiente local: Node.js, Express, Mongoose e MongoDB em `127.0.0.1:27017`. A API respondeu `{"status":"ok","database":true}` em `GET /api/health`. `npm run build` e `npm test` passaram; o teste automatizado existente verifica a rota raiz.
+## 1. API e CRUD
 
-## Postman
+- POST: `POST /api/products` retornou **201** e criou o produto `6b0e09f7c0e165346dca8262`. Preço ou estoque negativos retornaram **400**.
+- GET por ID: a consulta do produto criado retornou **200**; ID malformado retornou **400** e ID inexistente, **404**.
+- PATCH: o preço passou de 100 para 120 com `$set`, e o estoque de 5 para 3 com `$inc`. Uma redução que deixaria o estoque negativo retornou **400**.
+- DELETE: retornou **200** e desativou o produto (`ativo=false`), confirmado por outro GET.
 
-Importe [`postman.collection.json`](postman/postman.collection.json) no Postman. Configure a variável `categoryId` com o `_id` de uma categoria do seed e mantenha `baseUrl=http://127.0.0.1:3000`. A coleção foi executada pelo Newman, executor de coleções do Postman; o aplicativo gráfico Postman não estava instalado neste ambiente.
+A API respondeu `{"status":"ok","database":true}` em `GET /api/health`. `npm run build` e `npm test` passaram. A [coleção Postman](postman/postman.collection.json) foi executada pelo Newman: [relatório completo](postman/evidencias/evidencias-postman-completo.txt) e [resultado XML](postman/evidencias/evidencias-postman-completo.xml), com **29 requisições, 30 asserções e 0 falhas**. Uma segunda execução em banco recém-criado teve o mesmo resultado ([relatório](postman/evidencias/evidencias-postman-banco-limpo.txt)). Há também [provas separadas por TODO](postman/evidencias/), além da [validação do modelo e índice](evidencias-modelo-todo-1.txt).
 
-Execução completa registrada em [`evidencias-postman-completo.txt`](postman/evidencias/evidencias-postman-completo.txt) e [`evidencias-postman-completo.xml`](postman/evidencias/evidencias-postman-completo.xml): **29 requisições, 30 asserções, 0 falhas**. Cada pasta da coleção também tem seu próprio relatório `evidencias-postman-todo-N`.
+Para repetir no Postman, importe a coleção, use `baseUrl=http://127.0.0.1:3000` e preencha `categoryId` com o `_id` de uma categoria criada pelo seed. O seed substitui os dados do banco configurado; use um banco de teste.
 
-Para confirmar a repetibilidade, executei o seed em `avaliacao_nosql_dsm_verificacao`, inicialmente com **16 produtos e 4 categorias**, e iniciei a versão compilada na porta 3001 com `npm run start`. A coleção inteira passou novamente: **29 requisições, 30 asserções, 0 falhas** ([resultado no banco novo](postman/evidencias/evidencias-postman-banco-limpo.txt), [XML](postman/evidencias/evidencias-postman-banco-limpo.xml)). Após os testes, esse banco tinha 19 produtos, 14 ativos e a API respondia `status=ok`.
+## 2. Operadores
 
-| TODO | Commit | Prova |
-| --- | --- | --- |
-| 1: modelo e índice | `621a970` | [`evidencias-modelo-todo-1.txt`](evidencias-modelo-todo-1.txt) registra a rejeição de preço negativo, estoque fracionário e nome curto, normalização e o índice criado no MongoDB. A primeira requisição da pasta "TODO 1 e 2" confirma HTTP 400 para preço negativo. |
-| 2: criação e consulta | `d2648f1` | POST 201, GET 200, ID inválido 400 e ausente 404. [`evidencias-postman-todo-2.txt`](postman/evidencias/evidencias-postman-todo-2.txt): 6 requisições e 7 asserções, incluindo preço e estoque negativos. |
-| 3: filtros | `dceb263` | Igualdade, faixa, comparação, regex escapada, OU, `$exists` com e sem descrição e rejeição de filtro arbitrário. [`evidencias-postman-todo-3.txt`](postman/evidencias/evidencias-postman-todo-3.txt): 10 requisições e 10 asserções. |
-| 4: atualização e desativação | `7b65a84` | `$set` e `$inc`, bloqueio de estoque negativo e de operador arbitrário, DELETE com `ativo=false`. [`evidencias-postman-todo-4.txt`](postman/evidencias/evidencias-postman-todo-4.txt): 6 requisições e 6 asserções. |
-| 5: paginação | `e4ec106` | Padrão, página 2, limite máximo 50, erro em página 0 e ordenação estável. [`evidencias-postman-todo-5.txt`](postman/evidencias/evidencias-postman-todo-5.txt): 5 requisições e 5 asserções. |
-| 6: aggregation | `f8be774` | Quatro categorias, quantidade agregada igual ao total de produtos ativos, unidades e valor em estoque. [`evidencias-postman-todo-6.txt`](postman/evidencias/evidencias-postman-todo-6.txt): 2 requisições e 2 asserções. |
+- Igualdade: `ativo=true` retornou apenas produtos ativos.
+- Comparação/intervalo: `estoqueMax=10` exercitou `$lte`; `precoMin=100&precoMax=500` exercitou `$gte` e `$lte`.
+- Regex: `termo=notebook` buscou no nome sem diferenciar maiúsculas e minúsculas. `termo=.` foi escapado como ponto literal e retornou lista vazia.
+- Operadores lógicos: os filtros de disponibilidade e preço foram combinados por padrão com `$and`; `modo=ou` exercitou `$or`.
+- $exists: `somenteComDescricao=true` e `somenteComDescricao=false` buscaram produtos com e sem descrição.
 
-Para repetir via linha de comando, após `npm run dev` e o seed executado uma vez em banco descartável:
+As consultas e asserções estão no [relatório do TODO 3](postman/evidencias/evidencias-postman-todo-3.txt). O filtro arbitrário `preco[$gt]=1` foi rejeitado com **400**.
 
-```powershell
-newman run docs/postman/postman.collection.json --env-var 'categoryId=ID_DE_UMA_CATEGORIA'
-```
+## 3. Paginação e aggregation
 
-No `mongosh`, obtenha o ID com `db.categories.findOne({}, {_id: 1})` após selecionar o banco `avaliacao_nosql_dsm`.
+- Parâmetros de paginação testados: sem parâmetros, `page=1` e `limit=10`; `page=2&limit=5` retornou cinco itens; `limit=999` foi limitado a **50**; `page=0` retornou **400**. A ordenação usa `createdAt` e `_id`, e a resposta inclui `total` e `totalPages`. [Prova do TODO 5](postman/evidencias/evidencias-postman-todo-5.txt).
+- Resultado do relatório por categoria: o [JSON da agregação](evidencias-relatorio.json) registrou **20 produtos ativos**, **249 unidades** e **R$ 109.886,50** em estoque, agrupados em quatro categorias. [Prova do TODO 6](postman/evidencias/evidencias-postman-todo-6.txt).
 
-O seed apaga produtos e categorias do banco configurado; use somente um banco de teste.
-Cada execução completa da coleção cria três produtos, dos quais um é desativado. Portanto, os totais da base aumentam quando a coleção é repetida.
-
-## API e consultas observadas
-
-Na execução completa, `POST /api/products` retornou **201** e criou o produto `6b0e09f7c0e165346dca8262`; `GET /api/products/:id` retornou **200** para esse ID. A consulta com ID malformado retornou **400**, e a consulta com ObjectId inexistente retornou **404**. O `PATCH` do produto de teste alterou o preço de 100 para 120 (`$set`) e o estoque de 5 para 3 (`$inc`); uma redução adicional de 4 unidades retornou **400**. `DELETE /api/products/:id` retornou **200** e `ativo=false`, confirmado por um novo GET.
-
-As consultas `ativo=true`, `precoMin=100&precoMax=500`, `estoqueMax=10`, `termo=notebook`, `modo=ou` e `somenteComDescricao=true/false` retornaram **200** e passaram nas verificações dos resultados. `termo=.` foi tratado como ponto literal e retornou lista vazia. O parâmetro `preco[$gt]=1` foi rejeitado com **400**. Os dois POSTs com preço e estoque negativos também retornaram **400**.
-
-Na paginação, `GET /api/products` retornou `page=1` e `limit=10`; `page=2&limit=5` retornou cinco itens; `limit=999` foi limitado a **50**; `page=0` retornou **400**. A coleção conferiu a ordem decrescente por `createdAt` e `_id`, além de `total` e `totalPages`.
-
-O resultado atual de [`evidencias-relatorio.json`](evidencias-relatorio.json) soma **20 produtos ativos** em quatro categorias:
-
-| Categoria | Produtos | Unidades | Valor em estoque |
+| Categoria | Produtos | Unidades | Valor em estoque (R$) |
 | --- | ---: | ---: | ---: |
 | Armazenamento | 3 | 91 | 18.380,00 |
 | Informática | 11 | 50 | 69.600,00 |
@@ -50,29 +38,15 @@ O resultado atual de [`evidencias-relatorio.json`](evidencias-relatorio.json) so
 | Áudio | 3 | 46 | 6.947,50 |
 | **Total** | **20** | **249** | **109.886,50** |
 
-## Modelagem e segurança
+## 4. Segurança e monitoramento
 
-`Product.categoriaId` referencia `Category`, pois uma categoria é compartilhada entre produtos e seus dados podem mudar. `tags` é incorporado ao produto. Um snapshot pequeno e estável faria sentido incorporado, por exemplo, num pedido que precisa preservar o nome da categoria no momento da compra.
+- Como as credenciais são protegidas: a URI fica em `.env`, ignorado pelo Git. O MongoDB local de demonstração está sem autenticação; em servidor compartilhado, a aplicação deve usar usuário com privilégios mínimos.
+- Validações/filtros permitidos: a API monta consultas e atualizações a partir de campos permitidos e tipos esperados, escapa a regex e limita o termo a 80 caracteres. Rejeita operadores enviados pelo cliente e não expõe a URI nas mensagens de erro. No modelo, `Product.categoriaId` referencia `Category` e `tags` é incorporado ao produto; um snapshot pequeno e estável da categoria faria sentido em um pedido histórico.
+- Explain: executionTimeMillis: **0 ms** na execução registrada. Consulta: `db.products.find({ ativo: true, preco: { $gte: 100, $lte: 1000 } }).explain('executionStats')`. O tempo pode variar.
+- Explain: totalDocsExamined / totalKeysExamined: **28 / 0**, estágio `COLLSCAN`, conforme a [evidência de administração](evidencias-administracao.txt). O índice `{categoriaId:1, ativo:1}` atende consultas por categoria e situação; para esta consulta por `ativo` e `preco`, um índice iniciado por esses campos pode reduzir documentos examinados em uma base maior.
 
-A URI fica em `.env`, ignorado pelo Git. Filtros e campos de escrita são definidos em listas permitidas; regex é escapada e limitada a 80 caracteres; erros da API não expõem a URI. Este MongoDB local de demonstração está sem autenticação. Num servidor compartilhado, deve-se criar um usuário da aplicação com acesso apenas ao banco necessário.
+## 5. Backup e restauração
 
-## Explain
-
-Consulta executada em `products`:
-
-```javascript
-db.products.find({ ativo: true, preco: { $gte: 100, $lte: 1000 } }).explain('executionStats')
-```
-
-Resultado observado em [`evidencias-administracao.txt`](evidencias-administracao.txt): `executionTimeMillis=0`, `totalDocsExamined=28`, `totalKeysExamined=0`, estágio `COLLSCAN`. O índice `{categoriaId:1, ativo:1}` atende consultas por categoria e situação, mas esta consulta filtra por `ativo` e `preco`; um índice iniciado por esses campos poderia reduzir a leitura de documentos em um catálogo maior. Os tempos variam entre execuções.
-
-## Backup e restauração
-
-No banco de teste, o backup e a restauração foram executados com MongoDB Database Tools 100.20.1:
-
-```powershell
-mongodump --uri 'mongodb://127.0.0.1:27017/avaliacao_nosql_dsm' --out './backup'
-mongorestore --uri 'mongodb://127.0.0.1:27017' --nsFrom 'avaliacao_nosql_dsm.*' --nsTo 'avaliacao_nosql_dsm_restore.*' './backup'
-```
-
-Confirmação em [`evidencias-administracao.txt`](evidencias-administracao.txt): o banco separado `avaliacao_nosql_dsm_restore` contém **21 produtos e 4 categorias**. O backup foi feito antes das últimas execuções da coleção; o banco de origem contém agora 28 produtos. A restauração registrou 25 documentos concluídos sem falhas. A pasta `backup/` está no `.gitignore`.
+- Comando de backup: `mongodump --uri 'mongodb://127.0.0.1:27017/avaliacao_nosql_dsm' --out './backup'`.
+- Comando de restauração: `mongorestore --uri 'mongodb://127.0.0.1:27017' --nsFrom 'avaliacao_nosql_dsm.*' --nsTo 'avaliacao_nosql_dsm_restore.*' './backup'`.
+- Como confirmou a restauração: o banco separado `avaliacao_nosql_dsm_restore` contém **21 produtos e 4 categorias**, conforme a [evidência de administração](evidencias-administracao.txt). O backup foi feito antes das últimas execuções da coleção, por isso a origem passou a ter 28 produtos. A pasta `backup/` está no `.gitignore`.
