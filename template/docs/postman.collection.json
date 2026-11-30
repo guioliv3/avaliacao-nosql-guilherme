@@ -272,6 +272,154 @@
           ]
         }
       ]
+    },
+    {
+      "name": "TODO 4 - atualizar e desativar",
+      "item": [
+        {
+          "name": "Criar produto para atualiza??o",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\": \"Atualiza??o Postman\", \"preco\": 100, \"estoque\": 5, \"categoriaId\": \"{{categoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Criado', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('updateId', pm.response.json()._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Atualizar pre?o e diminuir estoque",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/products/{{updateId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"preco\": 120, \"estoqueDelta\": -2}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('$set e $inc aplicados', () => { pm.response.to.have.status(200); const x=pm.response.json(); pm.expect(x.preco).to.eql(120); pm.expect(x.estoque).to.eql(3); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Impedir estoque negativo",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/products/{{updateId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"estoqueDelta\": -4}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rejeitar operador enviado pelo cliente",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/products/{{updateId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"$inc\": {\"estoque\": 100}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Desativar produto",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/{{updateId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Produto inativo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().ativo).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar produto desativado",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{updateId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Persiste com ativo=false', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().ativo).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

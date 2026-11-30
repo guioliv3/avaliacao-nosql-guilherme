@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Avaliação MongoDB DSM" tests="6" time="0.304">
+  <testsuite name="TODO 4 - atualizar e desativar / Criar produto para atualiza??o" id="e4119cfc-c528-4ff1-ae6e-dd3e13e8808b" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.105">
+    <testcase name="Criado" time="0.105" classname="Todo4AtualizarEDesativarCriarProdutoParaAtualizaO"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Atualizar pre?o e diminuir estoque" id="27b3ecd5-2517-428a-980a-4bc7f95689d4" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.045">
+    <testcase name="$set e $inc aplicados" time="0.045" classname="Todo4AtualizarEDesativarAtualizarPreOEDiminuirEstoque"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Impedir estoque negativo" id="bcf88e3f-dcc3-42de-bfe1-28685d14772b" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 400" time="0.017" classname="Todo4AtualizarEDesativarImpedirEstoqueNegativo"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Rejeitar operador enviado pelo cliente" id="5e4298d8-2c75-4626-a85d-273a98131c46" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 400" time="0.006" classname="Todo4AtualizarEDesativarRejeitarOperadorEnviadoPeloCliente"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Desativar produto" id="ed3588a7-14bd-441e-9366-3d7f86198d88" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.120">
+    <testcase name="Produto inativo" time="0.120" classname="Todo4AtualizarEDesativarDesativarProduto"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Consultar produto desativado" id="adbe0445-5537-46ee-ab06-39bf69a27e5c" timestamp="2026-11-30T23:32:24.647Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Persiste com ativo=false" time="0.011" classname="Todo4AtualizarEDesativarConsultarProdutoDesativado"/>
+  </testsuite>
+</testsuites>

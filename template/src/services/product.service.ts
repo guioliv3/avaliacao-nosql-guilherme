@@ -32,12 +32,41 @@ export function buildProductFilter(query: Record<string, unknown>): FilterQuery<
   return safeProductFilter(query);
 }
 
-// TODO 4 – ALUNO: implementar update com $set e $inc (quando estoqueDelta for informado).
 export async function updateProduct(id: string, data: Record<string, unknown>) {
-  throw new Error('TODO 4: usar findByIdAndUpdate com operadores explícitos e runValidators.');
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(400, 'ID inválido.');
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'Payload inválido.');
+  const allowed = ['nome', 'descricao', 'preco', 'estoque', 'ativo', 'categoriaId', 'tags', 'estoqueDelta'];
+  const keys = Object.keys(data);
+  if (keys.length === 0 || keys.some(key => !allowed.includes(key))) throw new HttpError(400, 'Campos de atualização inválidos.');
+  if (data.estoqueDelta !== undefined && data.estoque !== undefined) throw new HttpError(400, 'Use estoque ou estoqueDelta, não ambos.');
+  if (data.estoqueDelta !== undefined && (!Number.isInteger(data.estoqueDelta) || !Number.isSafeInteger(data.estoqueDelta))) {
+    throw new HttpError(400, 'estoqueDelta deve ser inteiro.');
+  }
+  if (data.categoriaId !== undefined) {
+    if (typeof data.categoriaId !== 'string' || !mongoose.isValidObjectId(data.categoriaId)) throw new HttpError(400, 'categoriaId inválido.');
+    if (!await Category.exists({ _id: data.categoriaId })) throw new HttpError(400, 'Categoria não encontrada.');
+  }
+  const { estoqueDelta, ...set } = data;
+  const update: Record<string, unknown> = {};
+  if (Object.keys(set).length) update.$set = set;
+  if (estoqueDelta !== undefined) update.$inc = { estoque: estoqueDelta };
+  const filter: FilterQuery<unknown> = { _id: id };
+  if (typeof estoqueDelta === 'number' && estoqueDelta < 0) filter.estoque = { $gte: -estoqueDelta };
+  try {
+    const product = await Product.findOneAndUpdate(filter, update, { new: true, runValidators: true });
+    if (product) return product;
+    if (await Product.exists({ _id: id })) throw new HttpError(400, 'Estoque insuficiente.');
+    throw new HttpError(404, 'Produto não encontrado.');
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError || error instanceof mongoose.Error.CastError) throw new HttpError(400, 'Dados do produto inválidos.');
+    throw error;
+  }
 }
 export async function deleteProduct(id: string) {
-  throw new Error('TODO 4: implementar exclusão ou desativação do produto.');
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(400, 'ID inválido.');
+  const product = await Product.findByIdAndUpdate(id, { $set: { ativo: false } }, { new: true, runValidators: true });
+  if (!product) throw new HttpError(404, 'Produto não encontrado.');
+  return product;
 }
 
 // TODO 5 – ALUNO: implementar paginação, limit máximo 50 e ordenação estável.

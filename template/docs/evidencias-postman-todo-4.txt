@@ -1,0 +1,48 @@
+newman
+
+Avaliação MongoDB DSM
+
+□ TODO 4 - atualizar e desativar
+└ Criar produto para atualiza??o
+  POST http://127.0.0.1:3000/api/products [201 Created, 1.18kB, 105ms]
+  √  Criado
+
+└ Atualizar pre?o e diminuir estoque
+  PATCH http://127.0.0.1:3000/api/products/6b0e0788b096967350b8a330 [200 OK, 1.18kB, 45ms]
+  √  $set e $inc aplicados
+
+└ Impedir estoque negativo
+  PATCH http://127.0.0.1:3000/api/products/6b0e0788b096967350b8a330 [400 Bad Request, 982B, 17ms]
+  √  HTTP 400
+
+└ Rejeitar operador enviado pelo cliente
+  PATCH http://127.0.0.1:3000/api/products/6b0e0788b096967350b8a330 [400 Bad Request, 996B, 6ms]
+  √  HTTP 400
+
+└ Desativar produto
+  DELETE http://127.0.0.1:3000/api/products/6b0e0788b096967350b8a330 [200 OK, 1.18kB, 120ms]
+  √  Produto inativo
+
+└ Consultar produto desativado
+  GET http://127.0.0.1:3000/api/products/6b0e0788b096967350b8a330 [200 OK, 1.18kB, 11ms]
+  √  Persiste com ativo=false
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                 6 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 800ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.03kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 50ms [min: 6ms, max: 120ms, s.d.: 45ms] │
+└────────────────────────────────────────────────────────────────┘
