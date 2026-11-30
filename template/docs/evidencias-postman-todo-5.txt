@@ -1,0 +1,44 @@
+newman
+
+Avaliação MongoDB DSM
+
+□ TODO 5 - paginacao
+└ Pagina??o padr?o
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.77kB, 82ms]
+  √  Padr?o page 1 limit 10
+
+└ P?gina 2 com limite 5
+  GET http://127.0.0.1:3000/api/products?page=2&limit=5 [200 OK, 2.4kB, 16ms]
+  √  Metadados e cinco itens
+
+└ Limite m?ximo 50
+  GET http://127.0.0.1:3000/api/products?limit=999 [200 OK, 6.29kB, 16ms]
+  √  Limite restringido a 50
+
+└ P?gina inv?lida
+  GET http://127.0.0.1:3000/api/products?page=0 [400 Bad Request, 992B, 7ms]
+  √  HTTP 400
+
+└ Ordena??o est?vel
+  GET http://127.0.0.1:3000/api/products?limit=50 [200 OK, 6.29kB, 18ms]
+  √  createdAt e _id descendentes
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                5 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 571ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 15.01kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 27ms [min: 7ms, max: 82ms, s.d.: 27ms] │
+└───────────────────────────────────────────────────────────────┘

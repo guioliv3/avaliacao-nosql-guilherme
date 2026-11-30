@@ -3,6 +3,7 @@ import { Product } from '../models/product.model';
 import { Category } from '../models/category.model';
 import { HttpError } from '../utils/http-error';
 import { buildProductFilter as safeProductFilter } from '../utils/query-builders';
+import { parsePagination } from '../utils/pagination';
 
 export async function createProduct(data: Record<string, unknown>) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'Payload inválido.');
@@ -69,9 +70,14 @@ export async function deleteProduct(id: string) {
   return product;
 }
 
-// TODO 5 – ALUNO: implementar paginação, limit máximo 50 e ordenação estável.
 export async function listProducts(query: Record<string, unknown>) {
-  return Product.find(buildProductFilter(query)).sort({ createdAt: -1, _id: -1 });
+  const filter = buildProductFilter(query);
+  const { page, limit, skip } = parsePagination(query.page, query.limit);
+  const [items, total] = await Promise.all([
+    Product.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit),
+    Product.countDocuments(filter),
+  ]);
+  return { items, page, limit, total, totalPages: Math.ceil(total / limit) };
 }
 
 // TODO 6 – ALUNO: pipeline com $match, $group, $project e $sort.

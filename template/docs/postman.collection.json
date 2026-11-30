@@ -146,7 +146,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('200 e somente ativos', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.ativo).to.eql(true)); });"
+                  "pm.test('200 e somente ativos', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); pm.response.json().items.forEach(x => pm.expect(x.ativo).to.eql(true)); });"
                 ]
               }
             }
@@ -163,7 +163,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('200 e pre?os no intervalo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => { pm.expect(x.preco).to.be.at.least(100); pm.expect(x.preco).to.be.at.most(500); }); });"
+                  "pm.test('200 e pre?os no intervalo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); pm.response.json().items.forEach(x => { pm.expect(x.preco).to.be.at.least(100); pm.expect(x.preco).to.be.at.most(500); }); });"
                 ]
               }
             }
@@ -180,7 +180,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('200 e estoque <= 10', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.estoque).to.be.at.most(10)); });"
+                  "pm.test('200 e estoque <= 10', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); pm.response.json().items.forEach(x => pm.expect(x.estoque).to.be.at.most(10)); });"
                 ]
               }
             }
@@ -197,7 +197,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('200 e Notebook encontrado', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().length).to.be.above(0); pm.response.json().forEach(x => pm.expect(x.nome.toLowerCase()).to.include('notebook')); });"
+                  "pm.test('200 e Notebook encontrado', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); pm.response.json().items.forEach(x => pm.expect(x.nome.toLowerCase()).to.include('notebook')); });"
                 ]
               }
             }
@@ -214,7 +214,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Ponto literal n?o casa tudo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array').that.is.empty; });"
+                  "pm.test('Ponto literal n?o casa tudo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items).to.be.an('array').that.is.empty; });"
                 ]
               }
             }
@@ -231,7 +231,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('OU inclui inativos e produto barato', () => { pm.response.to.have.status(200); const items=pm.response.json(); pm.expect(items.some(x => !x.ativo)).to.eql(true); pm.expect(items.some(x => x.preco <= 50)).to.eql(true); });"
+                  "pm.test('OU inclui inativos e produto barato', () => { pm.response.to.have.status(200); const items=pm.response.json().items; pm.expect(items.some(x => !x.ativo)).to.eql(true); pm.expect(items.some(x => x.preco <= 50)).to.eql(true); });"
                 ]
               }
             }
@@ -248,7 +248,7 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test('Todos t?m descri??o', () => { pm.response.to.have.status(200); pm.response.json().forEach(x => pm.expect(x).to.have.property('descricao')); });"
+                  "pm.test('Todos t?m descri??o', () => { pm.response.to.have.status(200); pm.response.json().items.forEach(x => pm.expect(x).to.have.property('descricao')); });"
                 ]
               }
             }
@@ -414,6 +414,96 @@
               "script": {
                 "exec": [
                   "pm.test('Persiste com ativo=false', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().ativo).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TODO 5 - paginacao",
+      "item": [
+        {
+          "name": "Pagina??o padr?o",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Padr?o page 1 limit 10', () => { pm.response.to.have.status(200); const r=pm.response.json(); pm.expect(r.page).to.eql(1); pm.expect(r.limit).to.eql(10); pm.expect(r.items.length).to.be.at.most(10); pm.expect(r.totalPages).to.eql(Math.ceil(r.total/10)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "P?gina 2 com limite 5",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?page=2&limit=5"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Metadados e cinco itens', () => { pm.response.to.have.status(200); const r=pm.response.json(); pm.expect(r.page).to.eql(2); pm.expect(r.limit).to.eql(5); pm.expect(r.items.length).to.eql(5); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Limite m?ximo 50",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?limit=999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Limite restringido a 50', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().limit).to.eql(50); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "P?gina inv?lida",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?page=0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ordena??o est?vel",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('createdAt e _id descendentes', () => { pm.response.to.have.status(200); const x=pm.response.json().items; for(let i=1;i<x.length;i++){ const a=x[i-1],b=x[i]; pm.expect(a.createdAt > b.createdAt || (a.createdAt === b.createdAt && a._id > b._id)).to.eql(true); } });"
                 ]
               }
             }
