@@ -13,6 +13,8 @@ Data: 30/11/2026
 
 A API respondeu `{"status":"ok","database":true}` em `GET /api/health`. `npm run build` e `npm test` passaram. A [coleção Postman](postman/postman.collection.json) foi executada pelo Newman: [relatório completo](postman/evidencias/evidencias-postman-completo.txt) e [resultado XML](postman/evidencias/evidencias-postman-completo.xml), com **29 requisições, 30 asserções e 0 falhas**. Uma segunda execução em banco recém-criado teve o mesmo resultado ([relatório](postman/evidencias/evidencias-postman-banco-limpo.txt)). Há também [provas separadas por TODO](postman/evidencias/), além da [validação do modelo e índice](evidencias-modelo-todo-1.txt).
 
+Após incluir o health check e a combinação lógica `$and` padrão na coleção, a [execução final](postman/evidencias/evidencias-postman-final.txt) ([XML](postman/evidencias/evidencias-postman-final.xml)) passou com **31 requisições, 32 asserções e 0 falhas**. O health check retornou **200**, `status=ok` e `database=true`.
+
 Para repetir no Postman, importe a coleção, use `baseUrl=http://127.0.0.1:3000` e preencha `categoryId` com o `_id` de uma categoria criada pelo seed. O seed substitui os dados do banco configurado; use um banco de teste.
 
 ## 2. Operadores
@@ -20,7 +22,7 @@ Para repetir no Postman, importe a coleção, use `baseUrl=http://127.0.0.1:3000
 - Igualdade: `ativo=true` retornou apenas produtos ativos.
 - Comparação/intervalo: `estoqueMax=10` exercitou `$lte`; `precoMin=100&precoMax=500` exercitou `$gte` e `$lte`.
 - Regex: `termo=notebook` buscou no nome sem diferenciar maiúsculas e minúsculas. `termo=.` foi escapado como ponto literal e retornou lista vazia.
-- Operadores lógicos: os filtros de disponibilidade e preço foram combinados por padrão com `$and`; `modo=ou` exercitou `$or`.
+- Operadores lógicos: `ativo=true&precoMin=100` exercitou `$and` por padrão; cada produto retornado era ativo e tinha preço de pelo menos 100. `modo=ou` exercitou `$or`. Ambas as verificações passaram na [execução final](postman/evidencias/evidencias-postman-final.txt).
 - $exists: `somenteComDescricao=true` e `somenteComDescricao=false` buscaram produtos com e sem descrição.
 
 As consultas e asserções estão no [relatório do TODO 3](postman/evidencias/evidencias-postman-todo-3.txt). O filtro arbitrário `preco[$gt]=1` foi rejeitado com **400**.

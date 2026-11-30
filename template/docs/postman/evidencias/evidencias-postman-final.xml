@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Avaliação MongoDB DSM" tests="31" time="0.617">
+  <testsuite name="Verificações finais - conexão / Health check do MongoDB" id="bd617e10-a6cd-45ce-a822-a0b588af957e" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.039">
+    <testcase name="API e MongoDB conectados" time="0.039" classname="VerificacoesFinaisConexaoHealthCheckDoMongoDb"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Preço negativo é rejeitado" id="36d3a711-b68c-4c26-9db1-fca52c856e76" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="HTTP 400" time="0.010" classname="Todo1E2ModeloCriacaoEConsultaPrecoNegativoERejeitado"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Estoque negativo rejeitado" id="8c1d399a-1eb3-4c38-9b6a-694fb62c3250" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="HTTP 400" time="0.011" classname="Todo1E2ModeloCriacaoEConsultaEstoqueNegativoRejeitado"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Criar produto válido" id="328965b3-d0e8-4c3e-9201-d044168b6807" timestamp="2026-11-30T23:58:21.935Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 201" time="0.014" classname="Todo1E2ModeloCriacaoEConsultaCriarProdutoValido"/>
+    <testcase name="Produto criado com referência à categoria" time="0.014" classname="Todo1E2ModeloCriacaoEConsultaCriarProdutoValido"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Consultar produto por ID" id="1b83826a-2bbc-4b67-95a6-22a27bb7cb5f" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 200 e ID correto" time="0.009" classname="Todo1E2ModeloCriacaoEConsultaConsultarProdutoPorId"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / ID inválido é rejeitado" id="a7c58419-e38a-455a-bf96-afbae1f862f0" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 400" time="0.008" classname="Todo1E2ModeloCriacaoEConsultaIdInvalidoERejeitado"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Produto inexistente retorna 404" id="5dc81a39-428a-423b-b80f-5cff0332019a" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 404" time="0.014" classname="Todo1E2ModeloCriacaoEConsultaProdutoInexistenteRetorna404"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Criar produto sem descricao para exists" id="89771c95-1139-4695-8b64-b927bea91a45" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.021">
+    <testcase name="Produto sem descricao criado" time="0.021" classname="Todo3FiltrosSegurosCriarProdutoSemDescricaoParaExists"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Igualdade ativo" id="1a6c3e53-5fff-4d74-855b-8c1eccfdb898" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.043">
+    <testcase name="200 e somente ativos" time="0.043" classname="Todo3FiltrosSegurosIgualdadeAtivo"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Intervalo de preco" id="9a71f6f5-97f3-4dde-add7-37b885941ae0" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.027">
+    <testcase name="200 e pre?os no intervalo" time="0.027" classname="Todo3FiltrosSegurosIntervaloDePreco"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Estoque maximo" id="012dd4c9-95f0-4d42-92d3-9d716c72c13a" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="200 e estoque &lt;= 10" time="0.014" classname="Todo3FiltrosSegurosEstoqueMaximo"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Regex sem distinguir maiusculas" id="200833e8-7304-423a-8f8f-8f8a4088785f" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="200 e Notebook encontrado" time="0.010" classname="Todo3FiltrosSegurosRegexSemDistinguirMaiusculas"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Regex escapada" id="e973c839-8972-4d11-9c52-80ed3f3f0d48" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="Ponto literal n?o casa tudo" time="0.009" classname="Todo3FiltrosSegurosRegexEscapada"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Logico E padrao" id="557b5b42-dec0-48df-aab6-18b2b25a29ce" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="E padrao exige ativo e preco minimo" time="0.013" classname="Todo3FiltrosSegurosLogicoEPadrao"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Logico OU" id="d368bc1c-9e65-4ec0-9b06-1d035c2261f1" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.020">
+    <testcase name="OU inclui inativos e produto barato" time="0.020" classname="Todo3FiltrosSegurosLogicoOu"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Existencia da descricao" id="3ef5f2d5-197a-424d-a2f8-1b393bef8938" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.027">
+    <testcase name="Todos t?m descri??o" time="0.027" classname="Todo3FiltrosSegurosExistenciaDaDescricao"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Ausencia da descricao" id="9be15020-3e7f-4e94-93b2-d6069004fd41" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.030">
+    <testcase name="Itens sem descricao" time="0.030" classname="Todo3FiltrosSegurosAusenciaDaDescricao"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Filtro nao permitido" id="0952d409-c199-4a4d-a463-c6d76ae1b8a5" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="HTTP 400" time="0.010" classname="Todo3FiltrosSegurosFiltroNaoPermitido"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Criar produto para atualizacao" id="7af7a16e-1a26-45a3-a191-1565bd60e630" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.027">
+    <testcase name="Criado" time="0.027" classname="Todo4AtualizarEDesativarCriarProdutoParaAtualizacao"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Atualizar preco e diminuir estoque" id="f37e45e9-53cb-4cde-a23b-1713d07573e2" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.024">
+    <testcase name="$set e $inc aplicados" time="0.024" classname="Todo4AtualizarEDesativarAtualizarPrecoEDiminuirEstoque"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Impedir estoque negativo" id="8c957c96-33a7-48ed-95be-49a65f673a39" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 400" time="0.019" classname="Todo4AtualizarEDesativarImpedirEstoqueNegativo"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Rejeitar operador enviado pelo cliente" id="4de4bfc9-cbf0-48e2-9b27-3171dc23e9f3" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 400" time="0.015" classname="Todo4AtualizarEDesativarRejeitarOperadorEnviadoPeloCliente"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Desativar produto" id="222bfff9-1ad9-4e7a-a1cd-7437a7a7d8d4" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Produto inativo" time="0.008" classname="Todo4AtualizarEDesativarDesativarProduto"/>
+  </testsuite>
+  <testsuite name="TODO 4 - atualizar e desativar / Consultar produto desativado" id="0fc687c6-11e6-4e1d-9f2d-96f6a655cbc0" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.022">
+    <testcase name="Persiste com ativo=false" time="0.022" classname="Todo4AtualizarEDesativarConsultarProdutoDesativado"/>
+  </testsuite>
+  <testsuite name="TODO 5 - paginacao / Paginacao padrao" id="2e601cb2-cbb6-4475-a100-4f2b5cbf3d69" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.030">
+    <testcase name="Padr?o page 1 limit 10" time="0.030" classname="Todo5PaginacaoPaginacaoPadrao"/>
+  </testsuite>
+  <testsuite name="TODO 5 - paginacao / Pagina 2 com limite 5" id="e77b75e9-ca8d-4de4-ae30-99a66f07ce40" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.026">
+    <testcase name="Metadados e cinco itens" time="0.026" classname="Todo5PaginacaoPagina2ComLimite5"/>
+  </testsuite>
+  <testsuite name="TODO 5 - paginacao / Limite maximo 50" id="91a51022-a45a-4474-aaac-8dce1be3dbc2" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.040">
+    <testcase name="Limite restringido a 50" time="0.040" classname="Todo5PaginacaoLimiteMaximo50"/>
+  </testsuite>
+  <testsuite name="TODO 5 - paginacao / Pagina invalida" id="75985904-4577-4c6e-b9e4-58fb715eeba8" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 400" time="0.006" classname="Todo5PaginacaoPaginaInvalida"/>
+  </testsuite>
+  <testsuite name="TODO 5 - paginacao / Ordenacao estavel" id="589a43f7-6bc2-4a03-9681-52d80aab2b10" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.039">
+    <testcase name="createdAt e _id descendentes" time="0.039" classname="Todo5PaginacaoOrdenacaoEstavel"/>
+  </testsuite>
+  <testsuite name="TODO 6 - aggregation / Contar produtos ativos" id="edbb163e-c943-4d77-8112-8c383509790c" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.021">
+    <testcase name="Listagem ativa 200" time="0.021" classname="Todo6AggregationContarProdutosAtivos"/>
+  </testsuite>
+  <testsuite name="TODO 6 - aggregation / Relatorio de estoque por categoria" id="22a78d21-c98e-4840-9d23-95e1d8f7717f" timestamp="2026-11-30T23:58:21.935Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Quatro categorias e totais calculados" time="0.011" classname="Todo6AggregationRelatorioDeEstoquePorCategoria"/>
+  </testsuite>
+</testsuites>

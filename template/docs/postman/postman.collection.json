@@ -20,6 +20,28 @@
   ],
   "item": [
     {
+      "name": "Verificações finais - conexão",
+      "item": [
+        {
+          "name": "Health check do MongoDB",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('API e MongoDB conectados', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.status).to.eql('ok'); pm.expect(body.database).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "TODO 1 e 2 - modelo, criação e consulta",
       "item": [
         {
@@ -269,6 +291,23 @@
               "script": {
                 "exec": [
                   "pm.test('Ponto literal n?o casa tudo', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().items).to.be.an('array').that.is.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logico E padrao",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?ativo=true&precoMin=100"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('E padrao exige ativo e preco minimo', () => { pm.response.to.have.status(200); const items = pm.response.json().items; pm.expect(items.length).to.be.above(0); items.forEach(x => { pm.expect(x.ativo).to.eql(true); pm.expect(x.preco).to.be.at.least(100); }); });"
                 ]
               }
             }
