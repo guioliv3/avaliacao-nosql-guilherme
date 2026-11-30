@@ -50,6 +50,33 @@
           ]
         },
         {
+          "name": "Estoque negativo rejeitado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Produto invalido\",\"preco\":1,\"estoque\":-1,\"categoriaId\":\"{{categoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Criar produto válido",
           "request": {
             "method": "POST",
@@ -136,6 +163,33 @@
       "name": "TODO 3 - filtros seguros",
       "item": [
         {
+          "name": "Criar produto sem descricao para exists",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Sem descricao Postman\",\"preco\":25,\"estoque\":2,\"categoriaId\":\"{{categoryId}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Produto sem descricao criado', () => { pm.response.to.have.status(201); pm.expect(pm.response.json()).not.to.have.property('descricao'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Igualdade ativo",
           "request": {
             "method": "GET",
@@ -153,7 +207,7 @@
           ]
         },
         {
-          "name": "Intervalo de pre?o",
+          "name": "Intervalo de preco",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?precoMin=100&precoMax=500"
@@ -170,7 +224,7 @@
           ]
         },
         {
-          "name": "Estoque m?ximo",
+          "name": "Estoque maximo",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?estoqueMax=10"
@@ -187,7 +241,7 @@
           ]
         },
         {
-          "name": "Regex sem distinguir mai?sculas",
+          "name": "Regex sem distinguir maiusculas",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?termo=notebook"
@@ -221,7 +275,7 @@
           ]
         },
         {
-          "name": "L?gico OU",
+          "name": "Logico OU",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?ativo=false&precoMax=50&modo=ou"
@@ -238,7 +292,7 @@
           ]
         },
         {
-          "name": "Exist?ncia da descri??o",
+          "name": "Existencia da descricao",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?somenteComDescricao=true"
@@ -255,7 +309,24 @@
           ]
         },
         {
-          "name": "Filtro n?o permitido",
+          "name": "Ausencia da descricao",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?somenteComDescricao=false"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Itens sem descricao', () => { pm.response.to.have.status(200); const items=pm.response.json().items; pm.expect(items.length).to.be.above(0); items.forEach(x => pm.expect(x).not.to.have.property('descricao')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtro nao permitido",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?preco[$gt]=1"
@@ -277,7 +348,7 @@
       "name": "TODO 4 - atualizar e desativar",
       "item": [
         {
-          "name": "Criar produto para atualiza??o",
+          "name": "Criar produto para atualizacao",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/api/products",
@@ -305,7 +376,7 @@
           ]
         },
         {
-          "name": "Atualizar pre?o e diminuir estoque",
+          "name": "Atualizar preco e diminuir estoque",
           "request": {
             "method": "PATCH",
             "url": "{{baseUrl}}/api/products/{{updateId}}",
@@ -425,7 +496,7 @@
       "name": "TODO 5 - paginacao",
       "item": [
         {
-          "name": "Pagina??o padr?o",
+          "name": "Paginacao padrao",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products"
@@ -442,7 +513,7 @@
           ]
         },
         {
-          "name": "P?gina 2 com limite 5",
+          "name": "Pagina 2 com limite 5",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?page=2&limit=5"
@@ -459,7 +530,7 @@
           ]
         },
         {
-          "name": "Limite m?ximo 50",
+          "name": "Limite maximo 50",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?limit=999"
@@ -476,7 +547,7 @@
           ]
         },
         {
-          "name": "P?gina inv?lida",
+          "name": "Pagina invalida",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?page=0"
@@ -493,7 +564,7 @@
           ]
         },
         {
-          "name": "Ordena??o est?vel",
+          "name": "Ordenacao estavel",
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/api/products?limit=50"

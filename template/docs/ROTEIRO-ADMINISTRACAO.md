@@ -22,6 +22,6 @@ mongodump --uri="mongodb://127.0.0.1:27017/avaliacao_nosql_dsm" --out="./backup"
 
 ## Restauração em outro banco de teste
 ```bash
-mongorestore --uri="mongodb://127.0.0.1:27017/avaliacao_nosql_dsm_restore" ./backup/avaliacao_nosql_dsm
+mongorestore --uri="mongodb://127.0.0.1:27017" --nsFrom="avaliacao_nosql_dsm.*" --nsTo="avaliacao_nosql_dsm_restore.*" ./backup
 ```
 Nunca restaure sobre banco de produção durante a avaliação. Registre os comandos, o banco de destino e a confirmação da restauração.

@@ -4,42 +4,46 @@ Avaliação MongoDB DSM
 
 □ TODO 1 e 2 - modelo, criação e consulta
 └ Preço negativo é rejeitado
-  POST http://127.0.0.1:3000/api/products [400 Bad Request, 989B, 103ms]
+  POST http://127.0.0.1:3000/api/products [400 Bad Request, 989B, 45ms]
+  √  HTTP 400
+
+└ Estoque negativo rejeitado
+  POST http://127.0.0.1:3000/api/products [400 Bad Request, 989B, 12ms]
   √  HTTP 400
 
 └ Criar produto válido
-  POST http://127.0.0.1:3000/api/products [201 Created, 1.23kB, 20ms]
+  POST http://127.0.0.1:3000/api/products [201 Created, 1.23kB, 13ms]
   √  HTTP 201
   √  Produto criado com referência à categoria
 
 └ Consultar produto por ID
-  GET http://127.0.0.1:3000/api/products/6b0e0698e5cda4702f2972b8 [200 OK, 1.22kB, 12ms]
+  GET http://127.0.0.1:3000/api/products/6b0e0949c0e165346dca8200 [200 OK, 1.22kB, 8ms]
   √  HTTP 200 e ID correto
 
 └ ID inválido é rejeitado
-  GET http://127.0.0.1:3000/api/products/invalido [400 Bad Request, 974B, 9ms]
+  GET http://127.0.0.1:3000/api/products/invalido [400 Bad Request, 974B, 8ms]
   √  HTTP 400
 
 └ Produto inexistente retorna 404
-  GET http://127.0.0.1:3000/api/products/507f1f77bcf86cd799439011 [404 Not Found, 983B, 12ms]
+  GET http://127.0.0.1:3000/api/products/507f1f77bcf86cd799439011 [404 Not Found, 983B, 17ms]
   √  HTTP 404
 
-┌─────────────────────────┬───────────────────┬──────────────────┐
-│                         │          executed │           failed │
-├─────────────────────────┼───────────────────┼──────────────────┤
-│              iterations │                 1 │                0 │
-├─────────────────────────┼───────────────────┼──────────────────┤
-│                requests │                 5 │                0 │
-├─────────────────────────┼───────────────────┼──────────────────┤
-│            test-scripts │                 5 │                0 │
-├─────────────────────────┼───────────────────┼──────────────────┤
-│      prerequest-scripts │                 0 │                0 │
-├─────────────────────────┼───────────────────┼──────────────────┤
-│              assertions │                 6 │                0 │
-├─────────────────────────┴───────────────────┴──────────────────┤
-│ total run duration: 708ms                                      │
-├────────────────────────────────────────────────────────────────┤
-│ total data received: 652B (approx)                             │
-├────────────────────────────────────────────────────────────────┤
-│ average response time: 31ms [min: 9ms, max: 103ms, s.d.: 36ms] │
-└────────────────────────────────────────────────────────────────┘
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                6 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                7 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 571ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 691B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 17ms [min: 8ms, max: 45ms, s.d.: 12ms] │
+└───────────────────────────────────────────────────────────────┘

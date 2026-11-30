@@ -1,0 +1,11 @@
+database=avaliacao_nosql_dsm
+query={"ativo":true,"preco":{"$gte":100,"$lte":1000}}
+executionTimeMillis=0
+totalDocsExamined=28
+totalKeysExamined=0
+winningPlanStage=COLLSCAN
+currentProducts=28
+currentCategories=4
+restoredDatabase=avaliacao_nosql_dsm_restore
+restoredProducts=21
+restoredCategories=4

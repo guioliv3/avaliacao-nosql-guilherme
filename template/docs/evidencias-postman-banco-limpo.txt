@@ -1,0 +1,145 @@
+newman
+
+Avaliação MongoDB DSM
+
+□ TODO 1 e 2 - modelo, criação e consulta
+└ Preço negativo é rejeitado
+  POST http://127.0.0.1:3001/api/products [400 Bad Request, 989B, 110ms]
+  √  HTTP 400
+
+└ Estoque negativo rejeitado
+  POST http://127.0.0.1:3001/api/products [400 Bad Request, 989B, 27ms]
+  √  HTTP 400
+
+└ Criar produto válido
+  POST http://127.0.0.1:3001/api/products [201 Created, 1.23kB, 49ms]
+  √  HTTP 201
+  √  Produto criado com referência à categoria
+
+└ Consultar produto por ID
+  GET http://127.0.0.1:3001/api/products/6b0e0a87a3ee30704eebf445 [200 OK, 1.22kB, 19ms]
+  √  HTTP 200 e ID correto
+
+└ ID inválido é rejeitado
+  GET http://127.0.0.1:3001/api/products/invalido [400 Bad Request, 974B, 10ms]
+  √  HTTP 400
+
+└ Produto inexistente retorna 404
+  GET http://127.0.0.1:3001/api/products/507f1f77bcf86cd799439011 [404 Not Found, 983B, 19ms]
+  √  HTTP 404
+
+□ TODO 3 - filtros seguros
+└ Criar produto sem descricao para exists
+  POST http://127.0.0.1:3001/api/products [201 Created, 1.19kB, 20ms]
+  √  Produto sem descricao criado
+
+└ Igualdade ativo
+  GET http://127.0.0.1:3001/api/products?ativo=true [200 OK, 3.75kB, 25ms]
+  √  200 e somente ativos
+
+└ Intervalo de preco
+  GET http://127.0.0.1:3001/api/products?precoMin=100&precoMax=500 [200 OK, 2.96kB, 22ms]
+  √  200 e pre?os no intervalo
+
+└ Estoque maximo
+  GET http://127.0.0.1:3001/api/products?estoqueMax=10 [200 OK, 3.79kB, 14ms]
+  √  200 e estoque <= 10
+
+└ Regex sem distinguir maiusculas
+  GET http://127.0.0.1:3001/api/products?termo=notebook [200 OK, 1.57kB, 25ms]
+  √  200 e Notebook encontrado
+
+└ Regex escapada
+  GET http://127.0.0.1:3001/api/products?termo=. [200 OK, 998B, 10ms]
+  √  Ponto literal n?o casa tudo
+
+└ Logico OU
+  GET http://127.0.0.1:3001/api/products?ativo=false&precoMax=50&modo=ou [200 OK, 2.65kB, 33ms]
+  √  OU inclui inativos e produto barato
+
+└ Existencia da descricao
+  GET http://127.0.0.1:3001/api/products?somenteComDescricao=true [200 OK, 3.81kB, 12ms]
+  √  Todos t?m descri??o
+
+└ Ausencia da descricao
+  GET http://127.0.0.1:3001/api/products?somenteComDescricao=false [200 OK, 1.24kB, 8ms]
+  √  Itens sem descricao
+
+└ Filtro nao permitido
+  GET http://127.0.0.1:3001/api/products?preco[$gt]=1 [400 Bad Request, 983B, 8ms]
+  √  HTTP 400
+
+□ TODO 4 - atualizar e desativar
+└ Criar produto para atualizacao
+  POST http://127.0.0.1:3001/api/products [201 Created, 1.18kB, 34ms]
+  √  Criado
+
+└ Atualizar preco e diminuir estoque
+  PATCH http://127.0.0.1:3001/api/products/6b0e0a89a3ee30704eebf45d [200 OK, 1.18kB, 14ms]
+  √  $set e $inc aplicados
+
+└ Impedir estoque negativo
+  PATCH http://127.0.0.1:3001/api/products/6b0e0a89a3ee30704eebf45d [400 Bad Request, 982B, 12ms]
+  √  HTTP 400
+
+└ Rejeitar operador enviado pelo cliente
+  PATCH http://127.0.0.1:3001/api/products/6b0e0a89a3ee30704eebf45d [400 Bad Request, 996B, 7ms]
+  √  HTTP 400
+
+└ Desativar produto
+  DELETE http://127.0.0.1:3001/api/products/6b0e0a89a3ee30704eebf45d [200 OK, 1.18kB, 12ms]
+  √  Produto inativo
+
+└ Consultar produto desativado
+  GET http://127.0.0.1:3001/api/products/6b0e0a89a3ee30704eebf45d [200 OK, 1.18kB, 22ms]
+  √  Persiste com ativo=false
+
+□ TODO 5 - paginacao
+└ Paginacao padrao
+  GET http://127.0.0.1:3001/api/products [200 OK, 3.73kB, 25ms]
+  √  Padr?o page 1 limit 10
+
+└ Pagina 2 com limite 5
+  GET http://127.0.0.1:3001/api/products?page=2&limit=5 [200 OK, 2.4kB, 15ms]
+  √  Metadados e cinco itens
+
+└ Limite maximo 50
+  GET http://127.0.0.1:3001/api/products?limit=999 [200 OK, 6.25kB, 23ms]
+  √  Limite restringido a 50
+
+└ Pagina invalida
+  GET http://127.0.0.1:3001/api/products?page=0 [400 Bad Request, 992B, 11ms]
+  √  HTTP 400
+
+└ Ordenacao estavel
+  GET http://127.0.0.1:3001/api/products?limit=50 [200 OK, 6.25kB, 27ms]
+  √  createdAt e _id descendentes
+
+□ TODO 6 - aggregation
+└ Contar produtos ativos
+  GET http://127.0.0.1:3001/api/products?ativo=true&limit=50 [200 OK, 4.87kB, 27ms]
+  √  Listagem ativa 200
+
+└ Relatorio de estoque por categoria
+  GET http://127.0.0.1:3001/api/reports/stock-by-category [200 OK, 1.52kB, 26ms]
+  √  Quatro categorias e totais calculados
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                29 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                29 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                30 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.1s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 34.61kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 22ms [min: 7ms, max: 110ms, s.d.: 18ms] │
+└────────────────────────────────────────────────────────────────┘

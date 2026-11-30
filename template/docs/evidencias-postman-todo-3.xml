@@ -1,27 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Avaliação MongoDB DSM" tests="8" time="0.136">
-  <testsuite name="TODO 3 - filtros seguros / Igualdade ativo" id="b8629994-974d-48cb-9b10-92ada7afa32c" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.051">
-    <testcase name="200 e somente ativos" time="0.051" classname="Todo3FiltrosSegurosIgualdadeAtivo"/>
+<testsuites name="Avaliação MongoDB DSM" tests="10" time="0.204">
+  <testsuite name="TODO 3 - filtros seguros / Criar produto sem descricao para exists" id="383afcd0-73ca-42d2-80b4-1404a6870fd9" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.053">
+    <testcase name="Produto sem descricao criado" time="0.053" classname="Todo3FiltrosSegurosCriarProdutoSemDescricaoParaExists"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Intervalo de pre?o" id="81052ec5-b177-44b5-8776-c266ce470fd8" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.014">
-    <testcase name="200 e pre?os no intervalo" time="0.014" classname="Todo3FiltrosSegurosIntervaloDePreO"/>
+  <testsuite name="TODO 3 - filtros seguros / Igualdade ativo" id="6d117d00-2867-4e67-a7ed-7b7fd1291bf5" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="200 e somente ativos" time="0.010" classname="Todo3FiltrosSegurosIgualdadeAtivo"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Estoque m?ximo" id="9778132a-dfb9-49ea-baad-807ddfc0f9df" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.010">
-    <testcase name="200 e estoque &lt;= 10" time="0.010" classname="Todo3FiltrosSegurosEstoqueMXimo"/>
+  <testsuite name="TODO 3 - filtros seguros / Intervalo de preco" id="49dad1e3-7567-43a2-8a9d-8b2a8eb12de6" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="200 e pre?os no intervalo" time="0.014" classname="Todo3FiltrosSegurosIntervaloDePreco"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Regex sem distinguir mai?sculas" id="4d1b92c1-3b06-45da-b932-fea84e357a4d" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.016">
-    <testcase name="200 e Notebook encontrado" time="0.016" classname="Todo3FiltrosSegurosRegexSemDistinguirMaiSculas"/>
+  <testsuite name="TODO 3 - filtros seguros / Estoque maximo" id="bbf0611b-a70f-482b-b837-33de8ecc52d2" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.026">
+    <testcase name="200 e estoque &lt;= 10" time="0.026" classname="Todo3FiltrosSegurosEstoqueMaximo"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Regex escapada" id="f8567a87-a9e5-4a78-9483-e19a33773cf7" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.011">
-    <testcase name="Ponto literal n?o casa tudo" time="0.011" classname="Todo3FiltrosSegurosRegexEscapada"/>
+  <testsuite name="TODO 3 - filtros seguros / Regex sem distinguir maiusculas" id="625d7819-6b9d-4872-bc05-ca628cde4d6f" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="200 e Notebook encontrado" time="0.011" classname="Todo3FiltrosSegurosRegexSemDistinguirMaiusculas"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / L?gico OU" id="7870f5a0-a3ba-4155-a7e8-cc0ab1395549" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.016">
-    <testcase name="OU inclui inativos e produto barato" time="0.016" classname="Todo3FiltrosSegurosLGicoOu"/>
+  <testsuite name="TODO 3 - filtros seguros / Regex escapada" id="f355a9a5-4c5e-4fcd-93f0-b9d92cd1ae1e" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.014">
+    <testcase name="Ponto literal n?o casa tudo" time="0.014" classname="Todo3FiltrosSegurosRegexEscapada"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Exist?ncia da descri??o" id="85c9a7cb-4971-40b5-a84f-76a9304c5ddc" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.011">
-    <testcase name="Todos t?m descri??o" time="0.011" classname="Todo3FiltrosSegurosExistNciaDaDescriO"/>
+  <testsuite name="TODO 3 - filtros seguros / Logico OU" id="9cb4d8fc-bdd3-4ca3-aa37-fba3291c4535" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="OU inclui inativos e produto barato" time="0.018" classname="Todo3FiltrosSegurosLogicoOu"/>
   </testsuite>
-  <testsuite name="TODO 3 - filtros seguros / Filtro n?o permitido" id="1d0c7a29-b7df-4f83-abae-6e0848a8038c" timestamp="2026-11-30T23:34:00.521Z" tests="1" failures="0" errors="0" time="0.007">
-    <testcase name="HTTP 400" time="0.007" classname="Todo3FiltrosSegurosFiltroNOPermitido"/>
+  <testsuite name="TODO 3 - filtros seguros / Existencia da descricao" id="6fa1f59c-894b-4bc3-af2e-7daf950dc6f7" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="Todos t?m descri??o" time="0.011" classname="Todo3FiltrosSegurosExistenciaDaDescricao"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Ausencia da descricao" id="3c35aaa6-989a-45e8-acd9-d1ee11b8eddb" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="Itens sem descricao" time="0.016" classname="Todo3FiltrosSegurosAusenciaDaDescricao"/>
+  </testsuite>
+  <testsuite name="TODO 3 - filtros seguros / Filtro nao permitido" id="15969990-4817-420e-93d1-fb795a8d3a3a" timestamp="2026-11-30T23:42:42.111Z" tests="1" failures="0" errors="0" time="0.031">
+    <testcase name="HTTP 400" time="0.031" classname="Todo3FiltrosSegurosFiltroNaoPermitido"/>
   </testsuite>
 </testsuites>

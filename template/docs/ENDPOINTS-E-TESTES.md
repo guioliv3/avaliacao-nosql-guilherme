@@ -26,6 +26,10 @@ Base URL: `http://localhost:3000`
 - `GET /api/products?estoqueMax=10`
 - `GET /api/products?termo=notebook`
 - `GET /api/products?somenteComDescricao=true`
+- `GET /api/products?somenteComDescricao=false`
+- `GET /api/products?ativo=false&precoMax=50&modo=ou`
+
+A listagem responde com `items`, `page`, `limit`, `total` e `totalPages`. O limite máximo é 50.
 
 ## Consultar por ID
 `GET /api/products/:id`
@@ -38,7 +42,7 @@ Base URL: `http://localhost:3000`
 O serviço deverá traduzir os campos aceitos para $set e estoqueDelta para $inc.
 
 ## Excluir/desativar
-`DELETE /api/products/:id`
+`DELETE /api/products/:id` desativa o produto (`ativo=false`), preservando o documento.
 
 ## Relatório
 `GET /api/reports/stock-by-category`
@@ -48,7 +52,7 @@ O serviço deverá traduzir os campos aceitos para $set e estoqueDelta para $inc
 2. Consultar produto existente e ID inválido.
 3. Filtrar ativo, faixa de preço e estoque máximo.
 4. Buscar por termo via regex de forma segura.
-5. Filtrar documentos com/sem descrição ($exists).
+5. Filtrar documentos com e sem descrição ($exists).
 6. Atualizar preço com $set e estoque com $inc.
 7. Paginar com limit acima do máximo.
 8. Conferir relatório agregado por categoria.

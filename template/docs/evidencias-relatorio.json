@@ -1,0 +1,33 @@
+{
+  "activeProducts": 20,
+  "stockByCategory": [
+    {
+      "quantidadeProdutos": 3,
+      "unidadesEmEstoque": 91,
+      "categoriaId": "6b0e047721ebdb5768b69930",
+      "categoria": "Armazenamento",
+      "valorTotalEmEstoque": 18380
+    },
+    {
+      "quantidadeProdutos": 11,
+      "unidadesEmEstoque": 50,
+      "categoriaId": "6b0e047721ebdb5768b6992d",
+      "categoria": "Informática",
+      "valorTotalEmEstoque": 69600
+    },
+    {
+      "quantidadeProdutos": 3,
+      "unidadesEmEstoque": 62,
+      "categoriaId": "6b0e047721ebdb5768b6992e",
+      "categoria": "Periféricos",
+      "valorTotalEmEstoque": 14959
+    },
+    {
+      "quantidadeProdutos": 3,
+      "unidadesEmEstoque": 46,
+      "categoriaId": "6b0e047721ebdb5768b6992f",
+      "categoria": "Áudio",
+      "valorTotalEmEstoque": 6947.5
+    }
+  ]
+}
