@@ -80,7 +80,25 @@ export async function listProducts(query: Record<string, unknown>) {
   return { items, page, limit, total, totalPages: Math.ceil(total / limit) };
 }
 
-// TODO 6 – ALUNO: pipeline com $match, $group, $project e $sort.
 export async function stockByCategory() {
-  throw new Error('TODO 6: implementar aggregation pipeline.');
+  return Product.aggregate([
+    { $match: { ativo: true } },
+    { $group: {
+      _id: '$categoriaId',
+      quantidadeProdutos: { $sum: 1 },
+      unidadesEmEstoque: { $sum: '$estoque' },
+      valorTotalEmEstoque: { $sum: { $multiply: ['$preco', '$estoque'] } },
+    } },
+    { $lookup: { from: 'categories', localField: '_id', foreignField: '_id', as: 'categoria' } },
+    { $unwind: '$categoria' },
+    { $project: {
+      _id: 0,
+      categoriaId: '$_id',
+      categoria: '$categoria.nome',
+      quantidadeProdutos: 1,
+      unidadesEmEstoque: 1,
+      valorTotalEmEstoque: { $round: ['$valorTotalEmEstoque', 2] },
+    } },
+    { $sort: { categoria: 1, categoriaId: 1 } },
+  ]);
 }

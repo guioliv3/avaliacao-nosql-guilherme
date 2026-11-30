@@ -510,6 +510,46 @@
           ]
         }
       ]
+    },
+    {
+      "name": "TODO 6 - aggregation",
+      "item": [
+        {
+          "name": "Contar produtos ativos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?ativo=true&limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Listagem ativa 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('activeTotal', pm.response.json().total);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Relatorio de estoque por categoria",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/reports/stock-by-category"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Quatro categorias e totais calculados', () => { pm.response.to.have.status(200); const r=pm.response.json(); pm.expect(r.length).to.eql(4); pm.expect(r.reduce((s,x) => s+x.quantidadeProdutos,0)).to.eql(Number(pm.collectionVariables.get('activeTotal'))); r.forEach(x => { pm.expect(x.categoria).to.be.a('string'); pm.expect(x.unidadesEmEstoque).to.be.at.least(0); pm.expect(x.valorTotalEmEstoque).to.be.at.least(0); }); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
