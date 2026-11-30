@@ -6,25 +6,25 @@ Ambiente local: Node.js, Express, Mongoose e MongoDB em `127.0.0.1:27017`. A API
 
 ## Postman
 
-Importe [`postman.collection.json`](postman.collection.json) no Postman. Configure a variável `categoryId` com o `_id` de uma categoria do seed e mantenha `baseUrl=http://127.0.0.1:3000`. A coleção foi executada pelo Newman, executor de coleções do Postman; o aplicativo gráfico Postman não estava instalado neste ambiente.
+Importe [`postman.collection.json`](postman/postman.collection.json) no Postman. Configure a variável `categoryId` com o `_id` de uma categoria do seed e mantenha `baseUrl=http://127.0.0.1:3000`. A coleção foi executada pelo Newman, executor de coleções do Postman; o aplicativo gráfico Postman não estava instalado neste ambiente.
 
-Execução completa registrada em [`evidencias-postman-completo.txt`](evidencias-postman-completo.txt) e [`evidencias-postman-completo.xml`](evidencias-postman-completo.xml): **29 requisições, 30 asserções, 0 falhas**. Cada pasta da coleção também tem seu próprio relatório `evidencias-postman-todo-N`.
+Execução completa registrada em [`evidencias-postman-completo.txt`](postman/evidencias/evidencias-postman-completo.txt) e [`evidencias-postman-completo.xml`](postman/evidencias/evidencias-postman-completo.xml): **29 requisições, 30 asserções, 0 falhas**. Cada pasta da coleção também tem seu próprio relatório `evidencias-postman-todo-N`.
 
-Para confirmar a repetibilidade, executei o seed em `avaliacao_nosql_dsm_verificacao`, inicialmente com **16 produtos e 4 categorias**, e iniciei a versão compilada na porta 3001 com `npm run start`. A coleção inteira passou novamente: **29 requisições, 30 asserções, 0 falhas** ([resultado no banco novo](evidencias-postman-banco-limpo.txt), [XML](evidencias-postman-banco-limpo.xml)). Após os testes, esse banco tinha 19 produtos, 14 ativos e a API respondia `status=ok`.
+Para confirmar a repetibilidade, executei o seed em `avaliacao_nosql_dsm_verificacao`, inicialmente com **16 produtos e 4 categorias**, e iniciei a versão compilada na porta 3001 com `npm run start`. A coleção inteira passou novamente: **29 requisições, 30 asserções, 0 falhas** ([resultado no banco novo](postman/evidencias/evidencias-postman-banco-limpo.txt), [XML](postman/evidencias/evidencias-postman-banco-limpo.xml)). Após os testes, esse banco tinha 19 produtos, 14 ativos e a API respondia `status=ok`.
 
 | TODO | Commit | Prova |
 | --- | --- | --- |
 | 1: modelo e índice | `621a970` | [`evidencias-modelo-todo-1.txt`](evidencias-modelo-todo-1.txt) registra a rejeição de preço negativo, estoque fracionário e nome curto, normalização e o índice criado no MongoDB. A primeira requisição da pasta "TODO 1 e 2" confirma HTTP 400 para preço negativo. |
-| 2: criação e consulta | `d2648f1` | POST 201, GET 200, ID inválido 400 e ausente 404. [`evidencias-postman-todo-2.txt`](evidencias-postman-todo-2.txt): 6 requisições e 7 asserções, incluindo preço e estoque negativos. |
-| 3: filtros | `dceb263` | Igualdade, faixa, comparação, regex escapada, OU, `$exists` com e sem descrição e rejeição de filtro arbitrário. [`evidencias-postman-todo-3.txt`](evidencias-postman-todo-3.txt): 10 requisições e 10 asserções. |
-| 4: atualização e desativação | `7b65a84` | `$set` e `$inc`, bloqueio de estoque negativo e de operador arbitrário, DELETE com `ativo=false`. [`evidencias-postman-todo-4.txt`](evidencias-postman-todo-4.txt): 6 requisições e 6 asserções. |
-| 5: paginação | `e4ec106` | Padrão, página 2, limite máximo 50, erro em página 0 e ordenação estável. [`evidencias-postman-todo-5.txt`](evidencias-postman-todo-5.txt): 5 requisições e 5 asserções. |
-| 6: aggregation | `f8be774` | Quatro categorias, quantidade agregada igual ao total de produtos ativos, unidades e valor em estoque. [`evidencias-postman-todo-6.txt`](evidencias-postman-todo-6.txt): 2 requisições e 2 asserções. |
+| 2: criação e consulta | `d2648f1` | POST 201, GET 200, ID inválido 400 e ausente 404. [`evidencias-postman-todo-2.txt`](postman/evidencias/evidencias-postman-todo-2.txt): 6 requisições e 7 asserções, incluindo preço e estoque negativos. |
+| 3: filtros | `dceb263` | Igualdade, faixa, comparação, regex escapada, OU, `$exists` com e sem descrição e rejeição de filtro arbitrário. [`evidencias-postman-todo-3.txt`](postman/evidencias/evidencias-postman-todo-3.txt): 10 requisições e 10 asserções. |
+| 4: atualização e desativação | `7b65a84` | `$set` e `$inc`, bloqueio de estoque negativo e de operador arbitrário, DELETE com `ativo=false`. [`evidencias-postman-todo-4.txt`](postman/evidencias/evidencias-postman-todo-4.txt): 6 requisições e 6 asserções. |
+| 5: paginação | `e4ec106` | Padrão, página 2, limite máximo 50, erro em página 0 e ordenação estável. [`evidencias-postman-todo-5.txt`](postman/evidencias/evidencias-postman-todo-5.txt): 5 requisições e 5 asserções. |
+| 6: aggregation | `f8be774` | Quatro categorias, quantidade agregada igual ao total de produtos ativos, unidades e valor em estoque. [`evidencias-postman-todo-6.txt`](postman/evidencias/evidencias-postman-todo-6.txt): 2 requisições e 2 asserções. |
 
 Para repetir via linha de comando, após `npm run dev` e o seed executado uma vez em banco descartável:
 
 ```powershell
-newman run docs/postman.collection.json --env-var 'categoryId=ID_DE_UMA_CATEGORIA'
+newman run docs/postman/postman.collection.json --env-var 'categoryId=ID_DE_UMA_CATEGORIA'
 ```
 
 No `mongosh`, obtenha o ID com `db.categories.findOne({}, {_id: 1})` após selecionar o banco `avaliacao_nosql_dsm`.
