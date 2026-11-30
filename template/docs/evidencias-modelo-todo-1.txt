@@ -1,0 +1,5 @@
+negative_price: preco; normalized_name=Teste
+fractional_stock: estoque; normalized_name=Teste
+short_name: nome; normalized_name=X
+valid: OK; normalized_name=Produto
+mongodb_indexes: [{"_id":1},{"categoriaId":1,"ativo":1}]
