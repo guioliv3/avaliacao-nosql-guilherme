@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Avaliação MongoDB DSM",
+    "description": "Importe no Postman. Defina categoryId com um _id de categories criado pelo seed. Cada pasta corresponde a um TODO.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3000" },
+    { "key": "categoryId", "value": "" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "TODO 1 e 2 - modelo, criação e consulta",
+      "item": [
+        {
+          "name": "Preço negativo é rejeitado",
+          "request": {
+            "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/products",
+            "body": { "mode": "raw", "raw": "{\"nome\":\"Produto inválido\",\"preco\":-1,\"estoque\":1,\"categoriaId\":\"{{categoryId}}\"}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "Criar produto válido",
+          "request": {
+            "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/products",
+            "body": { "mode": "raw", "raw": "{\"nome\":\"Produto Postman\",\"descricao\":\"Teste da avaliação\",\"preco\":100,\"estoque\":5,\"categoriaId\":\"{{categoryId}}\",\"tags\":[\"postman\"]}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));", "const item = pm.response.json();", "pm.test('Produto criado com referência à categoria', () => { pm.expect(item._id).to.be.a('string'); pm.expect(item.categoriaId).to.eql(pm.variables.get('categoryId')); });", "pm.collectionVariables.set('productId', item._id);"] } }]
+        },
+        {
+          "name": "Consultar produto por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 200 e ID correto', () => { pm.response.to.have.status(200); pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get('productId')); });"] } }]
+        },
+        {
+          "name": "ID inválido é rejeitado",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/invalido" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 400', () => pm.response.to.have.status(400));"] } }]
+        },
+        {
+          "name": "Produto inexistente retorna 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/507f1f77bcf86cd799439011" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"] } }]
+        }
+      ]
+    }
+  ]
+}

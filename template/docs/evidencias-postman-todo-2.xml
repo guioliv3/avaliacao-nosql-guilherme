@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Avaliação MongoDB DSM" tests="5" time="0.156">
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Preço negativo é rejeitado" id="88b3ba44-a79d-46d6-bdde-d9caa0a3f93a" timestamp="2026-11-30T23:28:24.158Z" tests="1" failures="0" errors="0" time="0.103">
+    <testcase name="HTTP 400" time="0.103" classname="Todo1E2ModeloCriacaoEConsultaPrecoNegativoERejeitado"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Criar produto válido" id="0ab47b13-9dce-4f0e-9cc3-f17845254b2d" timestamp="2026-11-30T23:28:24.158Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 201" time="0.020" classname="Todo1E2ModeloCriacaoEConsultaCriarProdutoValido"/>
+    <testcase name="Produto criado com referência à categoria" time="0.020" classname="Todo1E2ModeloCriacaoEConsultaCriarProdutoValido"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Consultar produto por ID" id="8993c8f8-7c6e-4f71-9a00-aca16307dab0" timestamp="2026-11-30T23:28:24.158Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200 e ID correto" time="0.012" classname="Todo1E2ModeloCriacaoEConsultaConsultarProdutoPorId"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / ID inválido é rejeitado" id="fb26eb2b-8a94-4bbc-a7f3-8ecd9330065e" timestamp="2026-11-30T23:28:24.158Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 400" time="0.009" classname="Todo1E2ModeloCriacaoEConsultaIdInvalidoERejeitado"/>
+  </testsuite>
+  <testsuite name="TODO 1 e 2 - modelo, criação e consulta / Produto inexistente retorna 404" id="164546b2-67c7-450b-b516-16e08546b11a" timestamp="2026-11-30T23:28:24.158Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 404" time="0.012" classname="Todo1E2ModeloCriacaoEConsultaProdutoInexistenteRetorna404"/>
+  </testsuite>
+</testsuites>

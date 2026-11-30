@@ -1,13 +1,30 @@
 import mongoose, { FilterQuery } from 'mongoose';
 import { Product } from '../models/product.model';
+import { Category } from '../models/category.model';
 import { HttpError } from '../utils/http-error';
 
-// TODO 2 – ALUNO: implementar criação e consulta por ID.
 export async function createProduct(data: Record<string, unknown>) {
-  throw new Error('TODO 2: implementar createProduct com Product.create().');
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new HttpError(400, 'Payload inválido.');
+  const allowed = ['nome', 'descricao', 'preco', 'estoque', 'ativo', 'categoriaId', 'tags'];
+  if (Object.keys(data).some(key => !allowed.includes(key))) throw new HttpError(400, 'Campo não permitido.');
+  if (typeof data.categoriaId !== 'string' || !mongoose.isValidObjectId(data.categoriaId)) {
+    throw new HttpError(400, 'categoriaId inválido.');
+  }
+  if (!await Category.exists({ _id: data.categoriaId })) throw new HttpError(400, 'Categoria não encontrada.');
+  try {
+    return await Product.create(data);
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError || error instanceof mongoose.Error.CastError) {
+      throw new HttpError(400, 'Dados do produto inválidos.');
+    }
+    throw error;
+  }
 }
 export async function getProductById(id: string) {
-  throw new Error('TODO 2: validar ObjectId, consultar por ID e retornar 404 se ausente.');
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(400, 'ID inválido.');
+  const product = await Product.findById(id);
+  if (!product) throw new HttpError(404, 'Produto não encontrado.');
+  return product;
 }
 
 // TODO 3 – ALUNO: construir filtro somente com parâmetros permitidos.
