@@ -1,0 +1,10 @@
+authorization=enabled
+authenticatedUser=avaliacao_api
+roles=[{"role":"readWrite","db":"avaliacao_nosql_dsm"}]
+allowed_read_products=34
+allowed_insert_update_delete=PASS (documento temporario removido)
+denied_other_database=Unauthorized (code 13)
+denied_manage_users=Unauthorized (code 13)
+denied_without_credentials=Unauthorized (code 13)
+api_health_http=200
+api_health_body={"status":"ok","database":true}
