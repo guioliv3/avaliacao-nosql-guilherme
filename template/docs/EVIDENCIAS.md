@@ -15,6 +15,8 @@ A API respondeu `{"status":"ok","database":true}` em `GET /api/health`. `npm run
 
 Após incluir o health check e a combinação lógica `$and` padrão na coleção, a [execução final](postman/evidencias/evidencias-postman-final.txt) ([XML](postman/evidencias/evidencias-postman-final.xml)) passou com **31 requisições, 32 asserções e 0 falhas**. O health check retornou **200**, `status=ok` e `database=true`.
 
+As [capturas com descrições](postman/evidencias/IMAGENS-DOS-TESTES.md) mostram todos os seis grupos dessa execução. Foram feitas com Playwright sobre o relatório HTML dos resultados reais do Newman; não são capturas da interface gráfica do Postman.
+
 Para repetir no Postman, importe a coleção, use `baseUrl=http://127.0.0.1:3000` e preencha `categoryId` com o `_id` de uma categoria criada pelo seed. O seed substitui os dados do banco configurado; use um banco de teste.
 
 ## 2. Operadores

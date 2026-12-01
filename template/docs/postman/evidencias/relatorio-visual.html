@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Resultados reais da coleção Postman - Newman</title><style>body{margin:0;background:#e8edf2;color:#152333;font:16px Arial,sans-serif;padding:28px}section{box-sizing:border-box;max-width:1120px;margin:0 auto 28px;background:white;border:1px solid #ccd6df;padding:32px;border-radius:8px}.label{font-size:12px;font-weight:bold;letter-spacing:1px;color:#526b7a}h2{font-size:26px;margin:14px 0}p{line-height:1.5;color:#455867}pre{background:#f4f7f9;border:1px solid #d8e2e8;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 Consolas,monospace}footer{font-size:12px;color:#596b78;margin-top:22px}</style><body><section id="grupo-1"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 1/6</div><h2>Verificações finais - conexão</h2><p>Verifica HTTP 200, status ok e database true no health check da API.</p><pre>└ Health check do MongoDB
+  GET http://127.0.0.1:3000/api/health [200 OK, 972B, 39ms]
+  √  API e MongoDB conectados</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section><section id="grupo-2"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 2/6</div><h2>TODO 1 e 2 - modelo, criação e consulta</h2><p>Demonstra rejeição de preço e estoque negativos, criação válida, consulta por ID e erros 400/404.</p><pre>└ Preço negativo é rejeitado
+  POST http://127.0.0.1:3000/api/products [400 Bad Request, 989B, 10ms]
+  √  HTTP 400
+
+└ Estoque negativo rejeitado
+  POST http://127.0.0.1:3000/api/products [400 Bad Request, 989B, 11ms]
+  √  HTTP 400
+
+└ Criar produto válido
+  POST http://127.0.0.1:3000/api/products [201 Created, 1.23kB, 14ms]
+  √  HTTP 201
+  √  Produto criado com referência à categoria
+
+└ Consultar produto por ID
+  GET http://127.0.0.1:3000/api/products/6b0e0d9ec0e165346dca82cd [200 OK, 1.22kB, 9ms]
+  √  HTTP 200 e ID correto
+
+└ ID inválido é rejeitado
+  GET http://127.0.0.1:3000/api/products/invalido [400 Bad Request, 974B, 8ms]
+  √  HTTP 400
+
+└ Produto inexistente retorna 404
+  GET http://127.0.0.1:3000/api/products/507f1f77bcf86cd799439011 [404 Not Found, 983B, 14ms]
+  √  HTTP 404</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section><section id="grupo-3"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 3/6</div><h2>TODO 3 - filtros seguros</h2><p>Demonstra igualdade, intervalo, estoque máximo, regex segura, AND/OR, existência e rejeição de filtro arbitrário.</p><pre>└ Criar produto sem descricao para exists
+  POST http://127.0.0.1:3000/api/products [201 Created, 1.19kB, 21ms]
+  √  Produto sem descricao criado
+
+└ Igualdade ativo
+  GET http://127.0.0.1:3000/api/products?ativo=true [200 OK, 3.63kB, 43ms]
+  √  200 e somente ativos
+
+└ Intervalo de preco
+  GET http://127.0.0.1:3000/api/products?precoMin=100&amp;precoMax=500 [200 OK, 3.63kB, 27ms]
+  √  200 e pre?os no intervalo
+
+└ Estoque maximo
+  GET http://127.0.0.1:3000/api/products?estoqueMax=10 [200 OK, 3.51kB, 14ms]
+  √  200 e estoque &lt;= 10
+
+└ Regex sem distinguir maiusculas
+  GET http://127.0.0.1:3000/api/products?termo=notebook [200 OK, 1.57kB, 10ms]
+  √  200 e Notebook encontrado
+
+└ Regex escapada
+  GET http://127.0.0.1:3000/api/products?termo=. [200 OK, 998B, 9ms]
+  √  Ponto literal n?o casa tudo
+
+└ Logico E padrao
+  GET http://127.0.0.1:3000/api/products?ativo=true&amp;precoMin=100 [200 OK, 3.78kB, 13ms]
+  √  E padrao exige ativo e preco minimo
+
+└ Logico OU
+  GET http://127.0.0.1:3000/api/products?ativo=false&amp;precoMax=50&amp;modo=ou [200 OK, 3.45kB, 20ms]
+  √  OU inclui inativos e produto barato
+
+└ Existencia da descricao
+  GET http://127.0.0.1:3000/api/products?somenteComDescricao=true [200 OK, 3.8kB, 27ms]
+  √  Todos t?m descri??o
+
+└ Ausencia da descricao
+  GET http://127.0.0.1:3000/api/products?somenteComDescricao=false [200 OK, 3.15kB, 30ms]
+  √  Itens sem descricao
+
+└ Filtro nao permitido
+  GET http://127.0.0.1:3000/api/products?preco[$gt]=1 [400 Bad Request, 983B, 10ms]
+  √  HTTP 400</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section><section id="grupo-4"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 4/6</div><h2>TODO 4 - atualizar e desativar</h2><p>Demonstra atualização com $set/$inc, bloqueio de estoque negativo e operadores arbitrários, desativação e consulta posterior.</p><pre>└ Criar produto para atualizacao
+  POST http://127.0.0.1:3000/api/products [201 Created, 1.18kB, 27ms]
+  √  Criado
+
+└ Atualizar preco e diminuir estoque
+  PATCH http://127.0.0.1:3000/api/products/6b0e0d9fc0e165346dca82e7 [200 OK, 1.18kB, 24ms]
+  √  $set e $inc aplicados
+
+└ Impedir estoque negativo
+  PATCH http://127.0.0.1:3000/api/products/6b0e0d9fc0e165346dca82e7 [400 Bad Request, 982B, 19ms]
+  √  HTTP 400
+
+└ Rejeitar operador enviado pelo cliente
+  PATCH http://127.0.0.1:3000/api/products/6b0e0d9fc0e165346dca82e7 [400 Bad Request, 996B, 15ms]
+  √  HTTP 400
+
+└ Desativar produto
+  DELETE http://127.0.0.1:3000/api/products/6b0e0d9fc0e165346dca82e7 [200 OK, 1.18kB, 8ms]
+  √  Produto inativo
+
+└ Consultar produto desativado
+  GET http://127.0.0.1:3000/api/products/6b0e0d9fc0e165346dca82e7 [200 OK, 1.18kB, 22ms]
+  √  Persiste com ativo=false</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section><section id="grupo-5"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 5/6</div><h2>TODO 5 - paginacao</h2><p>Demonstra valores padrão, segunda página, limite máximo de 50, erro em página inválida e ordenação estável.</p><pre>└ Paginacao padrao
+  GET http://127.0.0.1:3000/api/products [200 OK, 3.51kB, 30ms]
+  √  Padr?o page 1 limit 10
+
+└ Pagina 2 com limite 5
+  GET http://127.0.0.1:3000/api/products?page=2&amp;limit=5 [200 OK, 2.27kB, 26ms]
+  √  Metadados e cinco itens
+
+└ Limite maximo 50
+  GET http://127.0.0.1:3000/api/products?limit=999 [200 OK, 10.11kB, 40ms]
+  √  Limite restringido a 50
+
+└ Pagina invalida
+  GET http://127.0.0.1:3000/api/products?page=0 [400 Bad Request, 992B, 6ms]
+  √  HTTP 400
+
+└ Ordenacao estavel
+  GET http://127.0.0.1:3000/api/products?limit=50 [200 OK, 10.11kB, 39ms]
+  √  createdAt e _id descendentes</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section><section id="grupo-6"><div class="label">COLEÇÃO POSTMAN · EXECUÇÃO NEWMAN · GRUPO 6/6</div><h2>TODO 6 - aggregation</h2><p>Demonstra o relatório por categoria e registra o resumo da execução completa: 31 requisições, 32 asserções, zero falhas.</p><pre>└ Contar produtos ativos
+  GET http://127.0.0.1:3000/api/products?ativo=true&amp;limit=50 [200 OK, 7.53kB, 21ms]
+  √  Listagem ativa 200
+
+└ Relatorio de estoque por categoria
+  GET http://127.0.0.1:3000/api/reports/stock-by-category [200 OK, 1.52kB, 11ms]
+  √  Quatro categorias e totais calculados
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               31 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               31 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               32 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 3.4s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 50.46kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 19ms [min: 6ms, max: 43ms, s.d.: 10ms] │
+└───────────────────────────────────────────────────────────────┘</pre><footer>Fonte: evidencias-postman-final.txt · Execução registrada em 30/11/2026 · Captura via Playwright</footer></section></body></html>
